@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bake with Dot · Price your bakes so you stop baking for free</title>
+<meta name="description" content="A free calculator for home bakers: find out what you really earn per hour and what your cakes, cookies and bread should cost. From Dot, and The Bake Price Fix.">
+<link rel="canonical" href="https://bakewithdot.com/">
+<meta property="og:title" content="Bake with Dot · You're not tired of baking. You're tired of baking for free.">
+<meta property="og:description" content="Free 2-minute calculator: what does each order really pay you per hour?">
+<meta property="og:url" content="https://bakewithdot.com/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23b5382e'/><circle cx='32' cy='32' r='11' fill='%23f6d98a'/></svg>">
+<style>
+  :root { --cream: #fbf6ec; --cocoa: #4a3728; --butter: #f6d98a; --cherry: #b5382e; --tan: #e9dcc3; --ink: #2b211a; --soft: #6e5c4d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 18px/1.6 Georgia, "Times New Roman", serif; }
+  .sans { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--cherry); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+  .logo { display: flex; align-items: center; gap: .55rem; color: var(--cocoa); text-decoration: none; font-size: 1.3rem; font-style: italic; }
+  header nav a { font-family: "Segoe UI", system-ui, sans-serif; font-size: .95rem; color: var(--cocoa); text-decoration: none; margin-left: 1.2rem; }
+
+  .hero { padding: 3rem 0 3.5rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; }
+  .kicker { font-family: "Segoe UI", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--cherry); font-weight: 700; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: .5rem 0 1.1rem; color: var(--cocoa); font-weight: 700; }
+  h1 em { color: var(--cherry); }
+  .lede { font-size: 1.2rem; color: var(--soft); margin: 0 0 1.6rem; }
+  .btn { display: inline-block; font-family: "Segoe UI", system-ui, sans-serif; background: var(--cherry); color: #fff; text-decoration: none; font-weight: 700; padding: .85rem 1.4rem; border-radius: 999px; border: 0; font-size: 1rem; cursor: pointer; }
+  .btn:hover { background: #9a2e25; }
+  .btn.ghost { background: transparent; color: var(--cocoa); border: 2px solid var(--cocoa); }
+  .note { font-family: "Segoe UI", system-ui, sans-serif; font-size: .85rem; color: var(--soft); margin-top: .9rem; }
+
+  .card-dot { background: #fff; border: 2px solid var(--cocoa); border-radius: 22px; padding: 1.6rem; box-shadow: 8px 8px 0 var(--butter); position: relative; }
+  .card-dot .portrait { width: 92px; height: 92px; border-radius: 50%; background: var(--butter); border: 2px solid var(--cocoa); display: grid; place-items: center; overflow: hidden; margin-bottom: 1rem; }
+  .card-dot .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .card-dot blockquote { margin: 0; font-size: 1.15rem; font-style: italic; color: var(--cocoa); }
+  .card-dot cite { display: block; font-family: "Segoe UI", system-ui, sans-serif; font-style: normal; font-size: .85rem; color: var(--soft); margin-top: .8rem; }
+
+  section { padding: 3.5rem 0; }
+  section.band { background: #fff; border-top: 2px solid var(--tan); border-bottom: 2px solid var(--tan); }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); color: var(--cocoa); margin: 0 0 .5rem; line-height: 1.15; }
+  .sub { color: var(--soft); margin: 0 0 2rem; max-width: 40rem; }
+
+  .calc { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; align-items: start; }
+  .panel { background: var(--cream); border: 2px solid var(--tan); border-radius: 18px; padding: 1.5rem; font-family: "Segoe UI", system-ui, sans-serif; }
+  .field { margin-bottom: 1rem; }
+  .field label { display: block; font-weight: 700; font-size: .93rem; color: var(--cocoa); margin-bottom: .3rem; }
+  .field small { display: block; color: var(--soft); font-size: .8rem; margin-top: .25rem; }
+  .inp { display: flex; align-items: center; background: #fff; border: 1.5px solid #cdbb9c; border-radius: 10px; overflow: hidden; }
+  .inp:focus-within { border-color: var(--cherry); }
+  .inp span { padding: 0 .7rem; color: var(--soft); }
+  .inp input { flex: 1; min-width: 0; width: 100%; border: 0; padding: .7rem .5rem; font: inherit; outline: none; background: transparent; }
+  .row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .8rem; }
+
+  .result { background: var(--cocoa); color: #fff; border-color: var(--cocoa); position: sticky; top: 1rem; }
+  .result .lbl { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--butter); font-weight: 700; }
+  .big { font-family: Georgia, serif; font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; margin: .2rem 0 .2rem; }
+  .line { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px dashed rgba(255,255,255,.2); font-size: .95rem; }
+  .line:last-of-type { border-bottom: 0; }
+  .line span:first-child { color: #e9dcc3; }
+  .mirror { margin-top: 1.1rem; background: var(--butter); color: var(--ink); border-radius: 12px; padding: 1rem; font-size: .98rem; }
+  .mirror b { color: var(--cherry); }
+
+  .kit { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .item { background: #fff; border: 2px solid var(--tan); border-radius: 16px; padding: 1.2rem 1.3rem; }
+  .item h3 { margin: 0 0 .3rem; color: var(--cocoa); font-size: 1.15rem; }
+  .item p { margin: 0; color: var(--soft); font-size: 1rem; }
+
+  form.join { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.4rem; font-family: "Segoe UI", system-ui, sans-serif; }
+  form.join input[type=email], form.join input[type=text] { flex: 1 1 220px; padding: .85rem 1rem; border: 2px solid var(--cocoa); border-radius: 999px; font: inherit; background: #fff; }
+  .hp { position: absolute; left: -9999px; }
+  .status { font-family: "Segoe UI", system-ui, sans-serif; margin: .8rem 0 0; font-size: .95rem; }
+  .status.ok { color: #2f6b3a; font-weight: 700; }
+  .status.bad { color: var(--cherry); }
+
+  .letter { max-width: 40rem; font-size: 1.15rem; }
+  .letter p { margin: 0 0 1rem; }
+  .sign { font-style: italic; color: var(--cherry); font-size: 1.4rem; }
+
+  footer { padding: 2rem 0 3rem; font-family: "Segoe UI", system-ui, sans-serif; font-size: .85rem; color: var(--soft); }
+  footer p { margin: .3rem 0; }
+
+  @media (max-width: 840px) {
+    .hero .wrap, .calc, .kit { grid-template-columns: 1fr; }
+    .result { position: static; }
+    header nav a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b5382e"/><circle cx="32" cy="32" r="11" fill="#f6d98a"/></svg>Bake with Dot</a>
+  <nav><a href="#calculator">Free calculator</a><a href="#kit">The kit</a><a href="#letter">About Dot</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">For home bakers</div>
+    <h1>You're not tired of baking. You're tired of <em>baking for free</em>.</h1>
+    <p class="lede">Butter went up. Your prices didn't. Find out in two minutes what each order really pays you per hour, and what it should cost.</p>
+    <a class="btn" href="#calculator">Price my bake, free</a>
+    <p class="note">No sign-up. Works on your phone.</p>
+  </div>
+  <div class="card-dot">
+    <div class="portrait"><img src="/img/dot.jpg" alt="Dot" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🧁',style:'font-size:2.6rem'}))"></div>
+    <blockquote>“I baked for forty years before I did the math. Turns out I'd been paying my customers to eat my cakes.”</blockquote>
+    <cite>Dot, 71 · AI character</cite>
+  </div>
+</div></section>
+
+<section class="band" id="calculator"><div class="wrap">
+  <h2>Price this bake</h2>
+  <p class="sub">Pick one order you make often. Be honest with the minutes: mixing, baking, decorating, packing, and the dishes.</p>
+  <div class="calc">
+    <form class="panel" id="f" novalidate>
+      <div class="field"><label for="ing">Ingredients for this order</label><div class="inp"><span>$</span><input id="ing" inputmode="decimal" value="14.50"></div><small>Flour, butter, eggs, sugar, frosting… what this one order uses.</small></div>
+      <div class="field"><label for="pack">Packaging</label><div class="inp"><span>$</span><input id="pack" inputmode="decimal" value="3.20"></div><small>Box, board, stickers, candles, bags.</small></div>
+      <div class="row2">
+        <div class="field"><label for="min">Your minutes</label><div class="inp"><input id="min" inputmode="numeric" value="180"><span>min</span></div></div>
+        <div class="field"><label for="wage">Your hourly pay</label><div class="inp"><span>$</span><input id="wage" inputmode="decimal" value="20"><span>/h</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="util">Oven, power, water</label><div class="inp"><span>$</span><input id="util" inputmode="decimal" value="2"></div></div>
+        <div class="field"><label for="profit">Profit on top</label><div class="inp"><input id="profit" inputmode="decimal" value="15"><span>%</span></div><small>For the mixer that breaks.</small></div>
+      </div>
+      <div class="field"><label for="now">What you charge today (optional)</label><div class="inp"><span>$</span><input id="now" inputmode="decimal" value="45"></div></div>
+    </form>
+    <div class="panel result" aria-live="polite">
+      <div class="lbl">Fair price for this order</div>
+      <div class="big" id="r_price">—</div>
+      <div class="line"><span>Ingredients + packaging</span><span id="r_mat">—</span></div>
+      <div class="line"><span>Oven, power, water</span><span id="r_util">—</span></div>
+      <div class="line"><span>Your time</span><span id="r_time">—</span></div>
+      <div class="line"><span>Profit</span><span id="r_profit">—</span></div>
+      <div class="mirror" id="r_mirror" hidden></div>
+    </div>
+  </div>
+  <p class="note">Dot is an AI character. The math is real. This is a pricing tool, not tax or legal advice: your state's cottage food rules are yours to check.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+  <div class="kicker">Coming soon</div>
+  <h2>The Bake Price Fix</h2>
+  <p class="sub">The calculator shows you one order. The kit fixes every price on your menu, and gives you the words to raise them without losing your regulars.</p>
+  <div class="kit">
+    <div class="item"><h3>The pricing workbook</h3><p>Google Sheets. Load your pantry once and every recipe prices itself: your hour, your lights, your profit.</p></div>
+    <div class="item"><h3>The Raise Scripts</h3><p>Five messages to tell your customers prices are going up, kindly and without apologizing.</p></div>
+    <div class="item"><h3>The “No, Honey” File</h3><p>Twelve answers for deposits, rush orders, “can you do it cheaper”, family discounts and 10 p.m. messages.</p></div>
+    <div class="item"><h3>The Kitchen Binder</h3><p>Labels checklist, allergen chart, fridge and cleaning log, batch records. The boring stuff, done.</p></div>
+  </div>
+  <form class="join" id="join" novalidate>
+    <input type="text" name="name" placeholder="Your first name" maxlength="60" autocomplete="given-name">
+    <input type="email" name="email" placeholder="Your email" required maxlength="120" autocomplete="email">
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="joinbtn">Tell me when it's ready</button>
+  </form>
+  <p class="status" id="joinstatus" role="status"></p>
+  <p class="note">One email when the kit opens, with a launch discount. No spam, unsubscribe anytime. <a href="/privacy.html">Privacy</a>.</p>
+</div></section>
+
+<section class="band" id="letter"><div class="wrap">
+  <div class="letter">
+    <h2>A note from Dot</h2>
+    <p>Honey, I know the feeling. You love the baking. It's the Sunday nights you hate: the counter covered in flour, the order you took because she's a regular, the forty dollars that didn't cover the butter.</p>
+    <p>You're not slow and you're not bad at business. Nobody ever taught you to put your own hour in the price. So let's do it together, one bake at a time.</p>
+    <p class="sign">— Dot</p>
+    <p class="note">Dot is an AI character created to share real pricing math with home bakers. The kit was built by a spreadsheet developer who managed quality in a food plant.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 Bake with Dot · <a href="/privacy.html">Privacy</a></p>
+  <p>Dot is an AI character. Prices and results are estimates; check your local cottage food laws.</p>
+</div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const n = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.\-]/g, '')); return isFinite(v) ? v : 0; };
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+function calc() {
+  const mat = n('ing') + n('pack'), util = n('util'), minutes = n('min'), wage = n('wage'), profit = n('profit') / 100, now = n('now');
+  const time = minutes / 60 * wage;
+  const base = mat + util + time;
+  const price = base * (1 + profit);
+  $('r_price').textContent = base > 0 ? usd.format(Math.ceil(price)) : '—';
+  $('r_mat').textContent = usd.format(mat);
+  $('r_util').textContent = usd.format(util);
+  $('r_time').textContent = usd.format(time);
+  $('r_profit').textContent = usd.format(price - base);
+  const m = $('r_mirror');
+  if (now > 0 && minutes > 0) {
+    const perHour = (now - mat - util) / (minutes / 60);
+    m.hidden = false;
+    if (perHour <= 0) {
+      m.innerHTML = `At <b>${usd.format(now)}</b>, this order doesn't even cover your ingredients. You're <b>paying</b> to bake it.`;
+    } else if (now < price) {
+      m.innerHTML = `At <b>${usd.format(now)}</b>, you're paying yourself <b>${usd.format(perHour)} an hour</b>. You leave <b>${usd.format(Math.ceil(price) - now)}</b> on the table every time you make it.`;
+    } else {
+      m.innerHTML = `At <b>${usd.format(now)}</b> you earn <b>${usd.format(perHour)} an hour</b>. Your price covers you. Check your minutes were honest, then leave it be.`;
+    }
+  } else { m.hidden = true; }
+}
+$('f').addEventListener('input', calc); calc();
+
+$('join').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, st = $('joinstatus'), b = $('joinbtn');
+  st.className = 'status'; st.textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { st.className = 'status bad'; st.textContent = 'That email doesn\'t look right.'; return; }
+  b.disabled = true;
+  try {
+    const r = await fetch('/subscribe.php', { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) { f.reset(); st.className = 'status ok'; st.textContent = 'You\'re on the list. Dot will write when the kit opens.'; }
+    else { st.className = 'status bad'; st.textContent = d.error || 'Something went wrong. Please try again.'; }
+  } catch (err) { st.className = 'status bad'; st.textContent = 'Something went wrong. Please try again.'; }
+  b.disabled = false;
+});
+</script>
+</body>
+</html>
