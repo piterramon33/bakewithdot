@@ -65,7 +65,8 @@ fclose($fh);
     NOTIFY,
     'New Bake with Dot signup',
     "New waitlist signup on bakewithdot.com\n\nEmail: {$email}\nName: " . ($name !== '' ? $name : '-') . "\n",
-    implode("\r\n", ['From: Bake with Dot <' . SENDER . '>', 'Content-Type: text/plain; charset=UTF-8'])
+    implode("\r\n", ['From: Bake with Dot <' . SENDER . '>', 'Content-Type: text/plain; charset=UTF-8']),
+    '-f' . SENDER
 );
 
 reply(200, ['ok' => true]);
