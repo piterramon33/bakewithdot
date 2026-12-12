@@ -92,6 +92,16 @@
     featured.innerHTML = picks.slice(0, 4).map(card).join('');
   }
 
+  /* Home: once the kit can be bought, its section sells it instead of taking emails. */
+  var kitAction = document.getElementById('kit-action');
+  var kit = PRODUCTS.find(function (x) { return x.slug === 'the-bake-price-fix'; });
+  if (kitAction && kit && canBuy(kit)) {
+    var kicker = document.getElementById('kit-kicker');
+    if (kicker) kicker.textContent = T('b.available', 'Available');
+    kitAction.innerHTML = '<div class="buy"><span class="price">' + priceLabel(kit) + '</span><a class="btn" href="' + esc(buyUrl(kit)) + '" rel="noopener">' + T('p.buy', 'Buy now') + '</a></div>' +
+      '<p class="note">' + T('p.buy.note', 'Instant download. You pay in US dollars with PayPal. <a href="/terms.html">Terms and refunds</a>.') + ' · <a href="' + url(kit) + '">' + T('kit.all', 'Everything in the kit') + '</a></p>';
+  }
+
   /* Shop: grid with category filters. The filter lives in the URL hash so it can be linked. */
   var grid = document.getElementById('shop-grid');
   if (grid) {

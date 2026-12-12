@@ -21,7 +21,7 @@ window.DOT_CATS = [
 window.DOT_PRODUCTS = [
   /* ---------- Spreadsheets ---------- */
   {
-    slug: 'the-bake-price-fix', name: 'The Bake Price Fix', cat: 'spreadsheets', status: 'ready', price: 27, buy: { en: '', es: '' }, color: 'cherry', featured: true,
+    slug: 'the-bake-price-fix', name: 'The Bake Price Fix', cat: 'spreadsheets', status: 'ready', price: 27, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-bake-price-fix&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-bake-price-fix&dot_cur=ars' }, color: 'cherry', featured: true,
     tag: 'Price every bake on your menu in one evening.',
     blurb: 'The whole kit. Load your pantry once and every recipe prices itself: ingredients, the box, your hour, your lights and a profit on top. Then pick the day the new prices start, and use the words at the back to say it.',
     inside: [

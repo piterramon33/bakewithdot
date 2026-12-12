@@ -69,7 +69,7 @@
     /* Product page */
     'p.notfound': '<h1>Ese no está en la estantería.</h1><p>Puede que haya cambiado de nombre. <a href="/shop.html">Mira todo lo que hay en la tienda</a>.</p>',
     'p.free': 'Gratis', 'p.download': 'Descargar', 'p.free.note': 'Sin registro. El archivo abre en Excel y en Google Sheets.',
-    'p.buy': 'Comprar', 'p.buy.note': 'Descarga inmediata. Pagas en pesos con Mercado Pago. <a href="/terms.html">Términos y reembolsos</a>.',
+    'p.buy': 'Comprar', 'kit.all': 'Todo lo que trae el kit', 'p.buy.note': 'Descarga inmediata. Pagas en pesos con Mercado Pago. El pago se hace en nuestra tienda, que está en inglés. <a href="/terms.html">Términos y reembolsos</a>.',
     'p.ready.h': 'Terminado y a punto de abrir.', 'p.ready.p': 'Deja tu email y recibes un solo mensaje el día que salga a la venta, con descuento de lanzamiento.',
     'p.soon.h': 'Todavía en el horno.', 'p.soon.p': 'Deja tu email y recibes un solo mensaje cuando esté listo. El precio que ves es el previsto.',
     'p.spam': 'Sin spam; te das de baja cuando quieras. <a href="/privacy.html">Privacidad</a>.',
@@ -84,7 +84,7 @@
       '<h2>Qué estás comprando</h2><p>Todo lo que hay en la tienda es un archivo digital: una planilla, un PDF o una plantilla. No se envía nada por correo. Después de pagar recibes el enlace de descarga por email.</p>' +
       '<h2>Quién puede usarlo</h2><p>Una compra es para una persona o un emprendimiento. Úsalo en tu negocio todo lo que quieras e imprime lo que necesites. Por favor no lo revendas, no compartas el archivo ni lo publiques en internet.</p>' +
       '<h2>Reembolsos</h2><p>Si un archivo no abre o no es lo que decía la página, escríbenos dentro de los 14 días de la compra y lo arreglamos o te devolvemos el dinero.</p>' +
-      '<h2>Precios y pagos</h2><p>En español los precios están en pesos argentinos. En inglés están en dólares estadounidenses.</p>' +
+      '<h2>Precios y pagos</h2><p>En español los precios están en pesos argentinos y se pagan con Mercado Pago. En inglés están en dólares estadounidenses y se pagan con PayPal. El pago se hace en tienda.bakewithdot.com.</p>' +
       '<h2>Qué son estas herramientas, y qué no</h2><p>Son herramientas para poner precios y organizarte. No son asesoramiento impositivo, legal ni de negocios para tu caso, y no prometen ingresos. Las reglas para vender comida hecha en casa, las etiquetas y los impuestos dependen de dónde vivas: consúltalo antes de vender.</p>' +
       '<h2>Sobre Dot</h2><p>Dot es un personaje de IA. No es una persona real y nunca tuvo una panadería real. Las planillas las armó un desarrollador de planillas que fue responsable de calidad en una planta de alimentos, y las cuentas son cuentas de verdad.</p>' +
       '<h2>Contacto</h2><p>Bake with Dot es de PMR-Studio, Mendoza, Argentina. Escribe a <a href="mailto:pedromramon03@gmail.com">pedromramon03@gmail.com</a>.</p>' +
@@ -95,7 +95,7 @@
     'privacy.body': '<h1>Privacidad</h1>' +
       '<p>La calculadora de este sitio funciona en tu navegador. Los números que escribes no se envían a ningún lado.</p>' +
       '<p>Si pides que te avisemos de un producto, guardamos tu email, tu nombre, tu idioma y de qué producto se trata, para avisarte cuando abra y, de vez en cuando, compartir consejos de precios. No vendemos ni compartimos tu email. Cada email trae un enlace para darte de baja, o puedes escribirnos y borramos tus datos.</p>' +
-      '<p>Las descargas gratis no piden registro. Cuando abran los productos pagos, el cobro lo hará un proveedor de pagos: nunca vemos ni guardamos los datos de tu tarjeta.</p>' +
+      '<p>Las descargas gratis no piden registro. Las compras se hacen en tienda.bakewithdot.com y las cobra Mercado Pago o PayPal: nunca vemos ni guardamos los datos de tu tarjeta. La tienda guarda tu nombre, tu email y el detalle del pedido para entregarte los archivos y atender reembolsos, y usa cookies necesarias para el carrito.</p>' +
       '<p>El sitio recuerda en tu navegador el idioma que elegiste. No usa cookies de publicidad.</p>' +
       '<p>Dot es un personaje de IA. Bake with Dot es de PMR-Studio, Mendoza, Argentina. Contacto: <a href="mailto:pedromramon03@gmail.com">pedromramon03@gmail.com</a>.</p>' +
       '<p><a href="/">← Volver a Bake with Dot</a> · <a href="/terms.html">Términos y reembolsos</a></p>'
