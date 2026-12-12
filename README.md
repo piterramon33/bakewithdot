@@ -10,3 +10,10 @@ Site for [bakewithdot.com](https://bakewithdot.com): Dot (AI character), the fre
 - This repository is public. Never commit a paid file here: only the free samples go in `free/`.
 
 Put Dot's portrait at `img/dot.jpg`.
+
+## Languages and prices
+
+- The site is in English and Spanish. The switch is at the top right; the choice is remembered in the browser, and `?lang=es` or `?lang=en` in any link forces one.
+- English text is in the HTML and in `js/products.js`. Spanish text is in `js/i18n.js` (pages) and `js/products.es.js` (products).
+- Prices are written once, in US dollars. Spanish shows pesos: price x `DOT_SHOP.arsPerUsd` in `js/products.js` (now 1650).
+- Each product has two checkout links: `buy.en` (US dollars, PayPal) and `buy.es` (pesos, Mercado Pago). Without a link the page shows the notify form.

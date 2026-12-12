@@ -1,23 +1,27 @@
 /* Dot's catalogue. One entry per product; the shop, the product page and the home page all read this.
 
    status: 'free'  -> "Download" button pointing at `file`.
-           'ready' -> the product is finished. With a `buyUrl` it shows a Buy button;
-                      with an empty `buyUrl` it shows the launch-list form instead.
+           'ready' -> the product is finished. With a buy link for the visitor's language it
+                      shows a Buy button; without one it shows the launch-list form instead.
            'soon'  -> not made yet. Shows the "tell me when it's ready" form.
-   price:  US dollars. To put a product on sale: set status to 'ready' and paste the
-           checkout link (Gumroad, Lemon Squeezy, Payhip, Stripe...) in `buyUrl`.
+   price:  US dollars. Spanish visitors see pesos: price x DOT_SHOP.arsPerUsd.
+   buy:    { en: checkout link in USD (PayPal), es: checkout link in ARS (Mercado Pago) }.
+           To put a product on sale: set status to 'ready' and paste the links.
+   Spanish texts live in products.es.js, keyed by slug.
    Never put a paid file in this repository: it is public. Deliver it from the checkout platform. */
+window.DOT_SHOP = { arsPerUsd: 1650 };
+
 window.DOT_CATS = [
-  { id: 'spreadsheets', label: 'Spreadsheets', kind: 'Spreadsheet', cover: 'sheet' },
-  { id: 'recipes', label: 'Recipe books', kind: 'Recipe book', cover: 'book' },
-  { id: 'printables', label: 'Printables', kind: 'Printable', cover: 'print' },
-  { id: 'bundles', label: 'Bundles', kind: 'Bundle', cover: 'bundle' }
+  { id: 'spreadsheets', label: 'Spreadsheets', kind: 'Spreadsheet', cover: 'sheet', es: { label: 'Planillas', kind: 'Planilla' } },
+  { id: 'recipes', label: 'Recipe books', kind: 'Recipe book', cover: 'book', es: { label: 'Recetarios', kind: 'Recetario' } },
+  { id: 'printables', label: 'Printables', kind: 'Printable', cover: 'print', es: { label: 'Imprimibles', kind: 'Imprimible' } },
+  { id: 'bundles', label: 'Bundles', kind: 'Bundle', cover: 'bundle', es: { label: 'Packs', kind: 'Pack' } }
 ];
 
 window.DOT_PRODUCTS = [
   /* ---------- Spreadsheets ---------- */
   {
-    slug: 'the-bake-price-fix', name: 'The Bake Price Fix', cat: 'spreadsheets', status: 'ready', price: 27, buyUrl: '', color: 'cherry', featured: true,
+    slug: 'the-bake-price-fix', name: 'The Bake Price Fix', cat: 'spreadsheets', status: 'ready', price: 27, buy: { en: '', es: '' }, color: 'cherry', featured: true,
     tag: 'Price every bake on your menu in one evening.',
     blurb: 'The whole kit. Load your pantry once and every recipe prices itself: ingredients, the box, your hour, your lights and a profit on top. Then pick the day the new prices start, and use the words at the back to say it.',
     inside: [

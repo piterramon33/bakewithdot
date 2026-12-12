@@ -36,6 +36,8 @@ if ($email === '' || mb_strlen($email) > 120 || !filter_var($email, FILTER_VALID
     reply(422, ['ok' => false, 'error' => "That email doesn't look right."]);
 }
 
+$lang = (string) ($_POST['lang'] ?? '') === 'es' ? 'es' : 'en';
+
 $dir = dirname(__DIR__) . '/private';
 if (!is_dir($dir)) {
     @mkdir($dir, 0700, true);
@@ -71,16 +73,16 @@ if (!$fh) {
     reply(500, ['ok' => false, 'error' => 'Something went wrong. Please try again.']);
 }
 if ($isNew) {
-    fputcsv($fh, ['date_utc', 'email', 'name', 'interest'], ',', '"', '');
+    fputcsv($fh, ['date_utc', 'email', 'name', 'interest', 'lang'], ',', '"', '');
 }
 $safe = static fn (string $v): string => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v;
-fputcsv($fh, [gmdate('Y-m-d H:i'), $email, $safe($name), $interest], ',', '"', '');
+fputcsv($fh, [gmdate('Y-m-d H:i'), $email, $safe($name), $interest, $lang], ',', '"', '');
 fclose($fh);
 
 @mail(
     NOTIFY,
     'New Bake with Dot signup',
-    "New waitlist signup on bakewithdot.com\n\nEmail: {$email}\nName: " . ($name !== '' ? $name : '-') . "\nWants: " . ($interest !== '' ? $interest : '(general list)') . "\n",
+    "New waitlist signup on bakewithdot.com\n\nEmail: {$email}\nName: " . ($name !== '' ? $name : '-') . "\nWants: " . ($interest !== '' ? $interest : '(general list)') . "\nLanguage: {$lang}\n",
     implode("\r\n", ['From: Bake with Dot <' . SENDER . '>', 'Content-Type: text/plain; charset=UTF-8']),
     '-f' . SENDER
 );

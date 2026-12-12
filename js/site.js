@@ -1,8 +1,13 @@
-/* Bake with Dot: shop rendering and the notify form. Reads the catalogue from products.js. */
+/* Bake with Dot: shop rendering and the notify form.
+   Reads the catalogue from products.js, Spanish texts from products.es.js and the language from i18n.js. */
 (function () {
   'use strict';
   var PRODUCTS = window.DOT_PRODUCTS || [];
   var CATS = window.DOT_CATS || [];
+  var ES = window.DOT_PRODUCTS_ES || {};
+  var SHOP = window.DOT_SHOP || { arsPerUsd: 1650 };
+  var LANG = window.DOT_LANG === 'es' ? 'es' : 'en';
+  var T = window.DOT_T || function (key, en) { return en; };
   var COLORS = { cherry: '#b5382e', cocoa: '#4a3728', sage: '#6f8560', berry: '#8a3d55', sky: '#5b7c8d', plum: '#6b4a6e' };
 
   function esc(s) {
@@ -10,37 +15,49 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* A product or category field in the visitor's language, falling back to English. */
+  function L(o, field) {
+    var es = LANG === 'es' ? (o.slug ? ES[o.slug] : o.es) : null;
+    return es && es[field] != null ? es[field] : o[field];
+  }
   function cat(p) { return CATS.find(function (c) { return c.id === p.cat; }) || { label: '', kind: '', cover: 'book' }; }
   function isFree(p) { return !p.price; }
-  function canBuy(p) { return p.status === 'ready' && !!p.buyUrl; }
-  function priceLabel(p) { return isFree(p) ? 'Free' : '$' + p.price; }
+  function buyUrl(p) { return (p.buy && p.buy[LANG]) || ''; }
+  function canBuy(p) { return p.status === 'ready' && !!buyUrl(p); }
+  /* English: US dollars. Spanish: Argentine pesos at the shop's reference rate. */
+  function priceLabel(p) {
+    if (isFree(p)) return T('p.free', 'Free');
+    if (LANG === 'es') return '<small>ARS</small>' + Math.round(p.price * SHOP.arsPerUsd).toLocaleString('es-AR');
+    return '<small>USD</small>' + p.price;
+  }
   function url(p) { return '/product.html?p=' + encodeURIComponent(p.slug); }
 
   function badge(p) {
-    if (p.status === 'free') return '<span class="badge free">Free download</span>';
-    if (canBuy(p)) return '<span class="badge ready">Available</span>';
-    if (p.status === 'ready') return '<span class="badge">Opening soon</span>';
-    return '<span class="badge">In the oven</span>';
+    if (p.status === 'free') return '<span class="badge free">' + T('b.free', 'Free download') + '</span>';
+    if (canBuy(p)) return '<span class="badge ready">' + T('b.available', 'Available') + '</span>';
+    if (p.status === 'ready') return '<span class="badge">' + T('b.opening', 'Opening soon') + '</span>';
+    return '<span class="badge">' + T('b.oven', 'In the oven') + '</span>';
   }
   function cover(p) {
     var c = cat(p);
     return '<div class="cover ' + c.cover + '" style="--c:' + (COLORS[p.color] || COLORS.cocoa) + '" aria-hidden="true">' +
-      '<div class="c-kind">' + esc(c.kind) + '</div>' +
-      '<div class="c-title">' + esc(p.name) + '</div>' +
+      '<div class="c-kind">' + esc(L(c, 'kind')) + '</div>' +
+      '<div class="c-title">' + esc(L(p, 'name')) + '</div>' +
       '<div class="c-foot"><i></i>Bake with Dot</div></div>';
   }
   function card(p) {
     return '<a class="card" href="' + url(p) + '">' + cover(p) +
-      '<h3>' + esc(p.name) + '</h3><p>' + esc(p.tag) + '</p>' +
+      '<h3>' + esc(L(p, 'name')) + '</h3><p>' + esc(L(p, 'tag')) + '</p>' +
       '<div class="meta"><span class="price">' + priceLabel(p) + '</span>' + badge(p) + '</div></a>';
   }
   function joinForm(p) {
+    var n = esc(T('form.name', 'Your first name')), e = esc(T('form.email', 'Your email'));
     return '<form class="join" novalidate>' +
-      '<input type="text" name="name" placeholder="Your first name" maxlength="60" autocomplete="given-name" aria-label="Your first name">' +
-      '<input type="email" name="email" placeholder="Your email" required maxlength="120" autocomplete="email" aria-label="Your email">' +
+      '<input type="text" name="name" placeholder="' + n + '" maxlength="60" autocomplete="given-name" aria-label="' + n + '">' +
+      '<input type="email" name="email" placeholder="' + e + '" required maxlength="120" autocomplete="email" aria-label="' + e + '">' +
       '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<input type="hidden" name="interest" value="' + esc(p.slug) + '">' +
-      '<button class="btn" type="submit">Tell me when it’s ready</button></form>' +
+      '<button class="btn" type="submit">' + T('form.btn', 'Tell me when it’s ready') + '</button></form>' +
       '<p class="status" role="status"></p>';
   }
 
@@ -53,28 +70,35 @@
     var b = f.querySelector('button[type=submit]');
     var say = function (cls, msg) { if (st) { st.className = 'status ' + cls; st.textContent = msg; } };
     say('', '');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { say('bad', 'That email doesn’t look right.'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) { say('bad', T('form.bademail', 'That email doesn’t look right.')); return; }
     b.disabled = true;
     try {
-      var r = await fetch('/subscribe.php', { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      var data = new FormData(f);
+      data.set('lang', LANG);
+      var r = await fetch('/subscribe.php', { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       var d = await r.json().catch(function () { return {}; });
-      if (r.ok && d.ok) { f.reset(); say('ok', 'You’re on the list. Dot will write when it’s ready.'); }
-      else say('bad', d.error || 'Something went wrong. Please try again.');
-    } catch (err) { say('bad', 'Something went wrong. Please try again.'); }
+      if (r.ok && d.ok) { f.reset(); say('ok', T('form.ok', 'You’re on the list. Dot will write when it’s ready.')); }
+      else say('bad', LANG === 'es' ? T('form.error', '') : (d.error || 'Something went wrong. Please try again.'));
+    } catch (err) { say('bad', T('form.error', 'Something went wrong. Please try again.')); }
     b.disabled = false;
   });
 
   /* Home: a few featured products. */
   var featured = document.getElementById('featured');
-  if (featured) featured.innerHTML = PRODUCTS.filter(function (p) { return p.featured; }).slice(0, 4).map(card).join('');
+  if (featured) {
+    var picks = PRODUCTS.filter(function (p) { return p.featured; });
+    /* In Spanish the free sample to show is the Spanish one. */
+    if (LANG === 'es') picks = picks.map(function (p) { return p.slug === 'price-this-bake' ? (PRODUCTS.find(function (x) { return x.slug === 'ponle-precio'; }) || p) : p; });
+    featured.innerHTML = picks.slice(0, 4).map(card).join('');
+  }
 
   /* Shop: grid with category filters. The filter lives in the URL hash so it can be linked. */
   var grid = document.getElementById('shop-grid');
   if (grid) {
     var chips = document.getElementById('shop-chips');
-    var filters = [{ id: 'all', label: 'Everything', test: function () { return true; } }]
-      .concat(CATS.map(function (c) { return { id: c.id, label: c.label, test: function (p) { return p.cat === c.id; } }; }))
-      .concat([{ id: 'free', label: 'Free', test: function (p) { return p.status === 'free'; } }]);
+    var filters = [{ id: 'all', label: T('shop.all', 'Everything'), test: function () { return true; } }]
+      .concat(CATS.map(function (c) { return { id: c.id, label: L(c, 'label'), test: function (p) { return p.cat === c.id; } }; }))
+      .concat([{ id: 'free', label: T('shop.free', 'Free'), test: function (p) { return p.status === 'free'; } }]);
     var draw = function () {
       var id = location.hash.slice(1);
       var f = filters.find(function (x) { return x.id === id; }) || filters[0];
@@ -87,7 +111,7 @@
     chips.addEventListener('click', function (e) {
       var b = e.target.closest('.chip');
       if (!b) return;
-      history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname : '#' + b.dataset.f);
+      history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname + location.search : '#' + b.dataset.f);
       draw();
       var again = chips.querySelector('[data-f="' + b.dataset.f + '"]');
       if (again) again.focus();
@@ -102,13 +126,13 @@
     var slug = new URLSearchParams(location.search).get('p');
     var p = PRODUCTS.find(function (x) { return x.slug === slug; });
     if (!p) {
-      box.innerHTML = '<div class="wrap prose"><h1>That one isn’t on the shelf.</h1><p>It may have been renamed. <a href="/shop.html">See everything in the shop</a>.</p></div>';
+      box.innerHTML = '<div class="wrap prose">' + T('p.notfound', '<h1>That one isn’t on the shelf.</h1><p>It may have been renamed. <a href="/shop.html">See everything in the shop</a>.</p>') + '</div>';
       return;
     }
     var c = cat(p);
-    document.title = p.name + ' · Bake with Dot';
+    document.title = L(p, 'name') + ' · Bake with Dot';
     var md = document.querySelector('meta[name=description]');
-    if (md) md.setAttribute('content', p.tag + ' ' + p.blurb);
+    if (md) md.setAttribute('content', L(p, 'tag') + ' ' + L(p, 'blurb'));
     var canon = document.createElement('link');
     canon.rel = 'canonical';
     canon.href = 'https://bakewithdot.com' + url(p);
@@ -116,30 +140,30 @@
 
     var action;
     if (p.status === 'free') {
-      action = '<div class="buy"><span class="price">Free</span><a class="btn" href="' + esc(p.file) + '" download>Download</a></div>' +
-        '<p class="note">No sign-up. The file opens in Excel and Google Sheets.</p>';
+      action = '<div class="buy"><span class="price">' + T('p.free', 'Free') + '</span><a class="btn" href="' + esc(p.file) + '" download>' + T('p.download', 'Download') + '</a></div>' +
+        '<p class="note">' + T('p.free.note', 'No sign-up. The file opens in Excel and Google Sheets.') + '</p>';
     } else if (canBuy(p)) {
-      action = '<div class="buy"><span class="price">' + priceLabel(p) + '</span><a class="btn" href="' + esc(p.buyUrl) + '" rel="noopener">Buy now</a></div>' +
-        '<p class="note">Instant download. Checkout is handled by our payment partner. <a href="/terms.html">Terms and refunds</a>.</p>';
+      action = '<div class="buy"><span class="price">' + priceLabel(p) + '</span><a class="btn" href="' + esc(buyUrl(p)) + '" rel="noopener">' + T('p.buy', 'Buy now') + '</a></div>' +
+        '<p class="note">' + T('p.buy.note', 'Instant download. You pay in US dollars with PayPal. <a href="/terms.html">Terms and refunds</a>.') + '</p>';
     } else {
       var ready = p.status === 'ready';
       action = '<div class="buy"><span class="price">' + priceLabel(p) + '</span>' + badge(p) + '</div>' +
-        '<div class="buybox"><h2>' + (ready ? 'Finished and about to open.' : 'Still in the oven.') + '</h2>' +
-        '<p>' + (ready ? 'Leave your email and you’ll get one message the day it goes on sale, with a launch discount.'
-                       : 'Leave your email and you’ll get one message when this is ready. The price shown is the planned one.') + '</p>' +
+        '<div class="buybox"><h2>' + (ready ? T('p.ready.h', 'Finished and about to open.') : T('p.soon.h', 'Still in the oven.')) + '</h2>' +
+        '<p>' + (ready ? T('p.ready.p', 'Leave your email and you’ll get one message the day it goes on sale, with a launch discount.')
+                       : T('p.soon.p', 'Leave your email and you’ll get one message when this is ready. The price shown is the planned one.')) + '</p>' +
         joinForm(p) + '</div>' +
-        '<p class="note">No spam, unsubscribe anytime. <a href="/privacy.html">Privacy</a>.</p>';
+        '<p class="note">' + T('p.spam', 'No spam, unsubscribe anytime. <a href="/privacy.html">Privacy</a>.') + '</p>';
     }
     var related = PRODUCTS.filter(function (x) { return x.cat === p.cat && x.slug !== p.slug; }).slice(0, 4);
     box.innerHTML =
-      '<div class="wrap"><p class="crumbs"><a href="/shop.html">Shop</a> › <a href="/shop.html#' + c.id + '">' + esc(c.label) + '</a></p>' +
+      '<div class="wrap"><p class="crumbs"><a href="/shop.html">' + T('nav.shop', 'Shop') + '</a> › <a href="/shop.html#' + c.id + '">' + esc(L(c, 'label')) + '</a></p>' +
       '<div class="product">' + cover(p) + '<div>' +
-        '<div class="kicker">' + esc(c.kind) + '</div><h1>' + esc(p.name) + '</h1>' +
-        '<p class="lede">' + esc(p.blurb) + '</p>' + action +
-        '<div class="inside"><h2>What’s inside</h2><ul>' + p.inside.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>' +
-        '<p class="specs"><b>Format:</b> ' + esc(p.format) + '</p>' +
-        (p.dot ? '<blockquote class="dotsays">“' + esc(p.dot) + '”<cite>Dot · AI character</cite></blockquote>' : '') +
+        '<div class="kicker">' + esc(L(c, 'kind')) + '</div><h1>' + esc(L(p, 'name')) + '</h1>' +
+        '<p class="lede">' + esc(L(p, 'blurb')) + '</p>' + action +
+        '<div class="inside"><h2>' + T('p.inside', 'What’s inside') + '</h2><ul>' + L(p, 'inside').map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>' +
+        '<p class="specs"><b>' + T('p.format', 'Format:') + '</b> ' + esc(L(p, 'format')) + '</p>' +
+        (p.dot ? '<blockquote class="dotsays">“' + esc(L(p, 'dot')) + '”<cite>' + T('p.cite', 'Dot · AI character') + '</cite></blockquote>' : '') +
       '</div></div></div>' +
-      (related.length ? '<section class="band"><div class="wrap"><h2>More ' + esc(c.label.toLowerCase()) + '</h2><p class="sub">From the same shelf.</p><div class="grid">' + related.map(card).join('') + '</div></div></section>' : '');
+      (related.length ? '<section class="band"><div class="wrap"><h2>' + esc(T('p.more', 'More {cat}', { cat: L(c, 'label').toLowerCase() })) + '</h2><p class="sub">' + T('p.more.sub', 'From the same shelf.') + '</p><div class="grid">' + related.map(card).join('') + '</div></div></section>' : '');
   }
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,136 +17,141 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b5382e"/><circle cx="32" cy="32" r="11" fill="#f6d98a"/></svg>Bake with Dot</a>
-  <nav aria-label="Main"><a href="/shop.html">Shop</a><a href="#calculator">Free calculator</a><a href="#kit">The kit</a><a href="#letter">About Dot</a></nav>
+  <nav aria-label="Main"><a href="/shop.html" data-i18n="nav.shop">Shop</a><a href="#calculator" data-i18n="nav.calc">Free calculator</a><a href="#kit" data-i18n="nav.kit">The kit</a><a href="#letter" data-i18n="nav.about">About Dot</a></nav>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
   <div>
-    <div class="kicker">For home bakers</div>
-    <h1>You're not tired of baking. You're tired of <em>baking for free</em>.</h1>
-    <p class="lede">Butter went up. Your prices didn't. Find out in two minutes what each order really pays you per hour, and what it should cost.</p>
-    <div class="btns"><a class="btn" href="#calculator">Price my bake, free</a><a class="btn ghost" href="/shop.html">Visit Dot’s shop</a></div>
-    <p class="note">No sign-up. Works on your phone.</p>
+    <div class="kicker" data-i18n="hero.kicker">For home bakers</div>
+    <h1 data-i18n="hero.h1">You're not tired of baking. You're tired of <em>baking for free</em>.</h1>
+    <p class="lede" data-i18n="hero.lede">Butter went up. Your prices didn't. Find out in two minutes what each order really pays you per hour, and what it should cost.</p>
+    <div class="btns"><a class="btn" href="#calculator" data-i18n="hero.btn1">Price my bake, free</a><a class="btn ghost" href="/shop.html" data-i18n="hero.btn2">Visit Dot’s shop</a></div>
+    <p class="note" data-i18n="hero.note">No sign-up. Works on your phone.</p>
   </div>
   <div class="card-dot">
-    <div class="portrait"><img src="/img/dot.jpg" alt="Dot, an AI character, smiling in her kitchen" width="132" height="132" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🧁',style:'font-size:2.6rem'}))"></div>
-    <blockquote>“I baked for forty years before I did the math. Turns out I'd been paying my customers to eat my cakes.”</blockquote>
-    <cite>Dot, 71 · AI character</cite>
+    <div class="portrait"><img src="/img/dot.jpg" alt="Dot, an AI character, smiling in her kitchen" data-i18n-alt="hero.alt" width="132" height="132" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🧁',style:'font-size:2.6rem'}))"></div>
+    <blockquote data-i18n="hero.quote">“I baked for forty years before I did the math. Turns out I'd been paying my customers to eat my cakes.”</blockquote>
+    <cite data-i18n="hero.cite">Dot, 71 · AI character</cite>
   </div>
 </div></section>
 
 <section class="band" id="calculator"><div class="wrap">
-  <h2>Price this bake</h2>
-  <p class="sub">Pick one order you make often. Be honest with the minutes: mixing, baking, decorating, packing, and the dishes.</p>
+  <h2 data-i18n="calc.h2">Price this bake</h2>
+  <p class="sub" data-i18n="calc.sub">Pick one order you make often. Be honest with the minutes: mixing, baking, decorating, packing, and the dishes.</p>
   <div class="calc">
     <form class="panel" id="f" novalidate>
-      <div class="field"><label for="ing">Ingredients for this order</label><div class="inp"><span>$</span><input id="ing" inputmode="decimal" value="14.50"></div><small>Flour, butter, eggs, sugar, frosting… what this one order uses.</small></div>
-      <div class="field"><label for="pack">Packaging</label><div class="inp"><span>$</span><input id="pack" inputmode="decimal" value="3.20"></div><small>Box, board, stickers, candles, bags.</small></div>
+      <div class="field"><label for="ing" data-i18n="calc.ing">Ingredients for this order</label><div class="inp"><span>$</span><input id="ing" inputmode="decimal" value="14.50"></div><small data-i18n="calc.ing.s">Flour, butter, eggs, sugar, frosting… what this one order uses.</small></div>
+      <div class="field"><label for="pack" data-i18n="calc.pack">Packaging</label><div class="inp"><span>$</span><input id="pack" inputmode="decimal" value="3.20"></div><small data-i18n="calc.pack.s">Box, board, stickers, candles, bags.</small></div>
       <div class="row2">
-        <div class="field"><label for="min">Your minutes</label><div class="inp"><input id="min" inputmode="numeric" value="180"><span>min</span></div></div>
-        <div class="field"><label for="wage">Your hourly pay</label><div class="inp"><span>$</span><input id="wage" inputmode="decimal" value="20"><span>/h</span></div></div>
+        <div class="field"><label for="min" data-i18n="calc.min">Your minutes</label><div class="inp"><input id="min" inputmode="numeric" value="180"><span>min</span></div></div>
+        <div class="field"><label for="wage" data-i18n="calc.wage">Your hourly pay</label><div class="inp"><span>$</span><input id="wage" inputmode="decimal" value="20"><span>/h</span></div></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="util">Oven, power, water</label><div class="inp"><span>$</span><input id="util" inputmode="decimal" value="2"></div></div>
-        <div class="field"><label for="profit">Profit on top</label><div class="inp"><input id="profit" inputmode="decimal" value="15"><span>%</span></div><small>For the mixer that breaks.</small></div>
+        <div class="field"><label for="util" data-i18n="calc.util">Oven, power, water</label><div class="inp"><span>$</span><input id="util" inputmode="decimal" value="2"></div></div>
+        <div class="field"><label for="profit" data-i18n="calc.profit">Profit on top</label><div class="inp"><input id="profit" inputmode="decimal" value="15"><span>%</span></div><small data-i18n="calc.profit.s">For the mixer that breaks.</small></div>
       </div>
-      <div class="field"><label for="now">What you charge today (optional)</label><div class="inp"><span>$</span><input id="now" inputmode="decimal" value="45"></div></div>
+      <div class="field"><label for="now" data-i18n="calc.now">What you charge today (optional)</label><div class="inp"><span>$</span><input id="now" inputmode="decimal" value="45"></div></div>
     </form>
     <div class="panel result" aria-live="polite">
-      <div class="lbl">Fair price for this order</div>
+      <div class="lbl" data-i18n="calc.r.lbl">Fair price for this order</div>
       <div class="big" id="r_price">—</div>
-      <div class="line"><span>Ingredients + packaging</span><span id="r_mat">—</span></div>
-      <div class="line"><span>Oven, power, water</span><span id="r_util">—</span></div>
-      <div class="line"><span>Your time</span><span id="r_time">—</span></div>
-      <div class="line"><span>Profit</span><span id="r_profit">—</span></div>
+      <div class="line"><span data-i18n="calc.r.mat">Ingredients + packaging</span><span id="r_mat">—</span></div>
+      <div class="line"><span data-i18n="calc.r.util">Oven, power, water</span><span id="r_util">—</span></div>
+      <div class="line"><span data-i18n="calc.r.time">Your time</span><span id="r_time">—</span></div>
+      <div class="line"><span data-i18n="calc.r.profit">Profit</span><span id="r_profit">—</span></div>
       <div class="mirror" id="r_mirror" hidden></div>
     </div>
   </div>
-  <p class="note">Rather have it as a spreadsheet? <a href="/product.html?p=price-this-bake">Download the free sample</a> (Excel or Google Sheets) · <a href="/product.html?p=ponle-precio">en español</a>.</p>
-  <p class="note">Dot is an AI character. The math is real. This is a pricing tool, not tax or legal advice: your state's cottage food rules are yours to check.</p>
+  <p class="note" data-i18n="calc.sample">Rather have it as a spreadsheet? <a href="/product.html?p=price-this-bake">Download the free sample</a> (Excel or Google Sheets) · <a href="/product.html?p=ponle-precio">en español</a>.</p>
+  <p class="note" data-i18n="calc.note">Dot is an AI character. The math is real. This is a pricing tool, not tax or legal advice: your state's cottage food rules are yours to check.</p>
 </div></section>
 
 <section id="shop"><div class="wrap">
   <div class="head-row">
     <div>
-      <div class="kicker">Dot’s shop</div>
-      <h2>Spreadsheets, recipe books and the boring paperwork</h2>
-      <p class="sub">Tools for bakers who sell what they bake. Two are free today. The rest are coming out of the oven one at a time.</p>
+      <div class="kicker" data-i18n="shop.kicker">Dot’s shop</div>
+      <h2 data-i18n="home.shop.h2">Spreadsheets, recipe books and the boring paperwork</h2>
+      <p class="sub" data-i18n="home.shop.sub">Tools for bakers who sell what they bake. Two are free today. The rest are coming out of the oven one at a time.</p>
     </div>
-    <a class="btn ghost" href="/shop.html">See the whole shop</a>
+    <a class="btn ghost" href="/shop.html" data-i18n="home.shop.all">See the whole shop</a>
   </div>
   <div class="grid" id="featured"></div>
 </div></section>
 
 <section class="band" id="kit"><div class="wrap">
-  <div class="kicker">Finished · opening soon</div>
+  <div class="kicker" data-i18n="kit.kicker">Finished · opening soon</div>
   <h2>The Bake Price Fix</h2>
-  <p class="sub">The calculator shows you one order. The kit fixes every price on your menu, and gives you the words to raise them without losing your regulars.</p>
+  <p class="sub" data-i18n="kit.sub">The calculator shows you one order. The kit fixes every price on your menu, and gives you the words to raise them without losing your regulars.</p>
   <div class="kit">
-    <div class="item"><h3>The pricing workbook</h3><p>Excel or Google Sheets. Load your pantry once and every recipe prices itself: your hour, your lights, your profit.</p></div>
-    <div class="item"><h3>The Raise Scripts</h3><p>Five messages to tell your customers prices are going up, kindly and without apologizing.</p></div>
-    <div class="item"><h3>The “No, Honey” File</h3><p>Twelve answers for deposits, rush orders, “can you do it cheaper”, family discounts and 10 p.m. messages.</p></div>
-    <div class="item"><h3>The Kitchen Binder</h3><p>Labels checklist, allergen chart, fridge and cleaning log, batch records. The boring stuff, done.</p></div>
+    <div class="item"><h3 data-i18n="kit.1.h">The pricing workbook</h3><p data-i18n="kit.1.p">Excel or Google Sheets. Load your pantry once and every recipe prices itself: your hour, your lights, your profit.</p></div>
+    <div class="item"><h3 data-i18n="kit.2.h">The Raise Scripts</h3><p data-i18n="kit.2.p">Five messages to tell your customers prices are going up, kindly and without apologizing.</p></div>
+    <div class="item"><h3 data-i18n="kit.3.h">The “No, Honey” File</h3><p data-i18n="kit.3.p">Twelve answers for deposits, rush orders, “can you do it cheaper”, family discounts and 10 p.m. messages.</p></div>
+    <div class="item"><h3 data-i18n="kit.4.h">The Kitchen Binder</h3><p data-i18n="kit.4.p">Labels checklist, allergen chart, fridge and cleaning log, batch records. The boring stuff, done.</p></div>
   </div>
   <form class="join" id="join" novalidate>
-    <input type="text" name="name" placeholder="Your first name" maxlength="60" autocomplete="given-name">
-    <input type="email" name="email" placeholder="Your email" required maxlength="120" autocomplete="email">
+    <input type="text" name="name" placeholder="Your first name" data-i18n-ph="form.name" maxlength="60" autocomplete="given-name">
+    <input type="email" name="email" placeholder="Your email" data-i18n-ph="form.email" required maxlength="120" autocomplete="email">
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="interest" value="the-bake-price-fix">
-    <button class="btn" type="submit" id="joinbtn">Tell me when it's ready</button>
+    <button class="btn" type="submit" id="joinbtn" data-i18n="form.btn">Tell me when it's ready</button>
   </form>
   <p class="status" id="joinstatus" role="status"></p>
-  <p class="note">One email when the kit opens, with a launch discount. No spam, unsubscribe anytime. <a href="/privacy.html">Privacy</a>. · <a href="/product.html?p=the-bake-price-fix">Everything in the kit</a></p>
+  <p class="note" data-i18n="kit.note">One email when the kit opens, with a launch discount. No spam, unsubscribe anytime. <a href="/privacy.html">Privacy</a>. · <a href="/product.html?p=the-bake-price-fix">Everything in the kit</a></p>
 </div></section>
 
 <section id="letter"><div class="wrap about">
-  <img class="photo" src="/img/dot-recipes.jpg" alt="Dot, an AI character, in her armchair holding up an index card from her recipe box" width="900" height="1117" loading="lazy">
+  <img class="photo" src="/img/dot-recipes.jpg" alt="Dot, an AI character, in her armchair holding up an index card from her recipe box" data-i18n-alt="letter.alt" width="900" height="1117" loading="lazy">
   <div class="letter">
-    <h2>A note from Dot</h2>
-    <p>Honey, I know the feeling. You love the baking. It's the Sunday nights you hate: the counter covered in flour, the order you took because she's a regular, the forty dollars that didn't cover the butter.</p>
-    <p>You're not slow and you're not bad at business. Nobody ever taught you to put your own hour in the price. So let's do it together, one bake at a time.</p>
+    <h2 data-i18n="letter.h2">A note from Dot</h2>
+    <p data-i18n="letter.p1">Honey, I know the feeling. You love the baking. It's the Sunday nights you hate: the counter covered in flour, the order you took because she's a regular, the forty dollars that didn't cover the butter.</p>
+    <p data-i18n="letter.p2">You're not slow and you're not bad at business. Nobody ever taught you to put your own hour in the price. So let's do it together, one bake at a time.</p>
     <p class="sign">— Dot</p>
-    <p class="note">Dot is an AI character created to share real pricing math with home bakers. The kit was built by a spreadsheet developer who managed quality in a food plant.</p>
+    <p class="note" data-i18n="letter.note">Dot is an AI character created to share real pricing math with home bakers. The kit was built by a spreadsheet developer who managed quality in a food plant.</p>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p>© 2026 Bake with Dot · <a href="/shop.html">Shop</a> · <a href="/terms.html">Terms and refunds</a> · <a href="/privacy.html">Privacy</a></p>
-  <p>Dot is an AI character. Prices and results are estimates; check your local cottage food laws.</p>
+  <p data-i18n="foot.links">© 2026 Bake with Dot · <a href="/shop.html">Shop</a> · <a href="/terms.html">Terms and refunds</a> · <a href="/privacy.html">Privacy</a></p>
+  <p data-i18n="foot.note">Dot is an AI character. Prices and results are estimates; check your local cottage food laws.</p>
 </div></footer>
 
+<script src="/js/i18n.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const n = (id) => { const v = parseFloat(String($(id).value).replace(/[^\d.\-]/g, '')); return isFinite(v) ? v : 0; };
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const ES = window.DOT_LANG === 'es';
+const T = window.DOT_T;
+const n = (id) => { const v = parseFloat(String($(id).value).replace(ES ? /[^\d,\-]/g : /[^\d.\-]/g, '').replace(',', '.')); return isFinite(v) ? v : 0; };
+// English works in US dollars; Spanish in Argentine pesos, with example numbers to match.
+const money = ES ? new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 })
+                 : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const roundUp = (v) => ES ? Math.ceil(v / 100) * 100 : Math.ceil(v);
+if (ES) Object.entries({ ing: 24000, pack: 5000, wage: 8000, util: 3000, now: 45000 }).forEach(([id, v]) => { $(id).value = v; });
 function calc() {
   const mat = n('ing') + n('pack'), util = n('util'), minutes = n('min'), wage = n('wage'), profit = n('profit') / 100, now = n('now');
   const time = minutes / 60 * wage;
   const base = mat + util + time;
   const price = base * (1 + profit);
-  $('r_price').textContent = base > 0 ? usd.format(Math.ceil(price)) : '—';
-  $('r_mat').textContent = usd.format(mat);
-  $('r_util').textContent = usd.format(util);
-  $('r_time').textContent = usd.format(time);
-  $('r_profit').textContent = usd.format(price - base);
+  $('r_price').textContent = base > 0 ? money.format(roundUp(price)) : '—';
+  $('r_mat').textContent = money.format(mat);
+  $('r_util').textContent = money.format(util);
+  $('r_time').textContent = money.format(time);
+  $('r_profit').textContent = money.format(price - base);
   const m = $('r_mirror');
   if (now > 0 && minutes > 0) {
     const perHour = (now - mat - util) / (minutes / 60);
+    const v = { now: money.format(now), hour: money.format(perHour), gap: money.format(roundUp(price) - now) };
     m.hidden = false;
-    if (perHour <= 0) {
-      m.innerHTML = `At <b>${usd.format(now)}</b>, this order doesn't even cover your ingredients. You're <b>paying</b> to bake it.`;
-    } else if (now < price) {
-      m.innerHTML = `At <b>${usd.format(now)}</b>, you're paying yourself <b>${usd.format(perHour)} an hour</b>. You leave <b>${usd.format(Math.ceil(price) - now)}</b> on the table every time you make it.`;
-    } else {
-      m.innerHTML = `At <b>${usd.format(now)}</b> you earn <b>${usd.format(perHour)} an hour</b>. Your price covers you. Check your minutes were honest, then leave it be.`;
-    }
+    if (perHour <= 0) m.innerHTML = T('calc.m.loss', "At <b>{now}</b>, this order doesn't even cover your ingredients. You're <b>paying</b> to bake it.", v);
+    else if (now < price) m.innerHTML = T('calc.m.low', "At <b>{now}</b>, you're paying yourself <b>{hour} an hour</b>. You leave <b>{gap}</b> on the table every time you make it.", v);
+    else m.innerHTML = T('calc.m.ok', 'At <b>{now}</b> you earn <b>{hour} an hour</b>. Your price covers you. Check your minutes were honest, then leave it be.', v);
   } else { m.hidden = true; }
 }
 $('f').addEventListener('input', calc); calc();
 </script>
 <script src="/js/products.js"></script>
+<script src="/js/products.es.js"></script>
 <script src="/js/site.js"></script>
 </body>
 </html>
