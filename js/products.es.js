@@ -6,7 +6,7 @@ window.DOT_PRODUCTS_ES = {
   'the-bake-price-fix': {
     name: 'The Bake Price Fix',
     tag: 'Ponle precio a toda tu lista en una sola tarde. En inglés.',
-    blurb: 'El kit completo. Cargas tu despensa una vez y cada receta se pone precio sola: ingredientes, la caja, tu hora, tu luz y una ganancia encima. Después eliges el día en que empiezan los precios nuevos y usas las palabras del final para decirlo. Por ahora los archivos están en inglés; la versión en español está en el horno.',
+    blurb: 'El kit completo. Cargas tu despensa una vez y cada receta se pone precio sola: ingredientes, la caja, tu hora, tu luz y una ganancia encima. Después eliges el día en que empiezan los precios nuevos y usas las palabras del final para decirlo. Estos archivos están en inglés. La versión en español se llama Ponle Precio: el kit.',
     inside: [
       'La planilla de precios: Mi Despensa, Mi Hora, Mi Luz y diez hojas de recetas que hacen las cuentas solas',
       'El Espejo: lo que cobras hoy al lado de lo que el pedido te cuesta de verdad',
@@ -178,7 +178,7 @@ window.DOT_PRODUCTS_ES = {
   'dots-six-rules': {
     name: 'Las Seis Reglas de Dot',
     tag: 'Una hoja para pegar del lado de adentro de la alacena. Gratis.',
-    blurb: 'La Regla de la Pizca, la de la Caja, la del Reloj, la de la Luz, la de la Panadería y la del Espejo, en una sola hoja. Va a ser gratis.',
+    blurb: 'La Regla de la Pizca, la de la Caja, la del Reloj, la de la Luz, la de la Panadería y la del Espejo, en una sola hoja.',
     inside: ['Una hoja, A4 o Carta', 'Seis reglas, una línea cada una'],
     format: 'PDF, A4 y Carta.',
     dot: 'Imprímela. Pégala donde empacas los pedidos.'

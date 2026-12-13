@@ -23,6 +23,8 @@
   function cat(p) { return CATS.find(function (c) { return c.id === p.cat; }) || { label: '', kind: '', cover: 'book' }; }
   function isFree(p) { return !p.price; }
   function buyUrl(p) { return (p.buy && p.buy[LANG]) || ''; }
+  /* A free download can have its own file for Spanish visitors. */
+  function freeFile(p) { return (LANG === 'es' && p.fileEs) || p.file; }
   function canBuy(p) { return p.status === 'ready' && !!buyUrl(p); }
   /* English: US dollars. Spanish: Argentine pesos at the shop's reference rate. */
   function priceLabel(p) {
@@ -88,13 +90,17 @@
   if (featured) {
     var picks = PRODUCTS.filter(function (p) { return p.featured; });
     /* In Spanish the free sample to show is the Spanish one. */
-    if (LANG === 'es') picks = picks.map(function (p) { return p.slug === 'price-this-bake' ? (PRODUCTS.find(function (x) { return x.slug === 'ponle-precio'; }) || p) : p; });
+    if (LANG === 'es') picks = picks.map(function (p) {
+      var swap = { 'price-this-bake': 'ponle-precio', 'the-bake-price-fix': 'ponle-precio-kit' }[p.slug];
+      return (swap && PRODUCTS.find(function (x) { return x.slug === swap; })) || p;
+    });
     featured.innerHTML = picks.slice(0, 4).map(card).join('');
   }
 
   /* Home: once the kit can be bought, its section sells it instead of taking emails. */
   var kitAction = document.getElementById('kit-action');
-  var kit = PRODUCTS.find(function (x) { return x.slug === 'the-bake-price-fix'; });
+  /* Spanish visitors are offered the Spanish kit. */
+  var kit = PRODUCTS.find(function (x) { return x.slug === (LANG === 'es' ? 'ponle-precio-kit' : 'the-bake-price-fix'); });
   if (kitAction && kit && canBuy(kit)) {
     var kicker = document.getElementById('kit-kicker');
     if (kicker) kicker.textContent = T('b.available', 'Available');
@@ -150,8 +156,8 @@
 
     var action;
     if (p.status === 'free') {
-      action = '<div class="buy"><span class="price">' + T('p.free', 'Free') + '</span><a class="btn" href="' + esc(p.file) + '" download>' + T('p.download', 'Download') + '</a></div>' +
-        '<p class="note">' + T('p.free.note', 'No sign-up. The file opens in Excel and Google Sheets.') + '</p>';
+      action = '<div class="buy"><span class="price">' + T('p.free', 'Free') + '</span><a class="btn" href="' + esc(freeFile(p)) + '" download>' + T('p.download', 'Download') + '</a></div>' +
+        '<p class="note">' + (/\.pdf$/.test(freeFile(p)) ? T('p.free.pdf', 'No sign-up. One page, ready to print.') : T('p.free.note', 'No sign-up. The file opens in Excel and Google Sheets.')) + '</p>';
     } else if (canBuy(p)) {
       action = '<div class="buy"><span class="price">' + priceLabel(p) + '</span><a class="btn" href="' + esc(buyUrl(p)) + '" rel="noopener">' + T('p.buy', 'Buy now') + '</a></div>' +
         '<p class="note">' + T('p.buy.note', 'Instant download. You pay in US dollars with PayPal. <a href="/terms.html">Terms and refunds</a>.') + '</p>';

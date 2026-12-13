@@ -45,7 +45,8 @@
     'home.shop.sub': 'Herramientas para quienes venden lo que hornean. Dos son gratis hoy. El resto va saliendo del horno de a una.',
     'home.shop.all': 'Ver toda la tienda',
     'kit.kicker': 'Terminado · abre pronto',
-    'kit.sub': 'La calculadora te muestra un pedido. El kit arregla todos los precios de tu lista y te da las palabras para subirlos sin perder a tus clientas de siempre. Por ahora está en inglés.',
+    'kit.sub': 'La calculadora te muestra un pedido. El kit arregla todos los precios de tu lista y te da las palabras para subirlos sin perder a tus clientas de siempre. Todo en español.',
+    'kit.h2': 'Ponle Precio: el kit',
     'kit.1.h': 'La planilla de precios', 'kit.1.p': 'Excel o Google Sheets. Cargas tu despensa una vez y cada receta se pone precio sola: tu hora, tu luz, tu ganancia.',
     'kit.2.h': 'Los mensajes del aumento', 'kit.2.p': 'Cinco mensajes para avisar que los precios suben, con amabilidad y sin pedir perdón.',
     'kit.3.h': 'El archivo “No, cariño”', 'kit.3.p': 'Doce respuestas para señas, pedidos urgentes, “¿me lo dejas más barato?”, descuentos de familia y mensajes a las diez de la noche.',
@@ -68,7 +69,7 @@
 
     /* Product page */
     'p.notfound': '<h1>Ese no está en la estantería.</h1><p>Puede que haya cambiado de nombre. <a href="/shop.html">Mira todo lo que hay en la tienda</a>.</p>',
-    'p.free': 'Gratis', 'p.download': 'Descargar', 'p.free.note': 'Sin registro. El archivo abre en Excel y en Google Sheets.',
+    'p.free': 'Gratis', 'p.download': 'Descargar', 'p.free.note': 'Sin registro. El archivo abre en Excel y en Google Sheets.', 'p.free.pdf': 'Sin registro. Una página, lista para imprimir.',
     'p.buy': 'Comprar', 'kit.all': 'Todo lo que trae el kit', 'p.buy.note': 'Descarga inmediata. Pagas en pesos con Mercado Pago. El pago se hace en nuestra tienda, que está en inglés. <a href="/terms.html">Términos y reembolsos</a>.',
     'p.ready.h': 'Terminado y a punto de abrir.', 'p.ready.p': 'Deja tu email y recibes un solo mensaje el día que salga a la venta, con descuento de lanzamiento.',
     'p.soon.h': 'Todavía en el horno.', 'p.soon.p': 'Deja tu email y recibes un solo mensaje cuando esté listo. El precio que ves es el previsto.',

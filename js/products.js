@@ -109,7 +109,7 @@ window.DOT_PRODUCTS = [
     dot: 'Your hourly rate pays the baker. Profit pays the bakery.'
   },
   {
-    slug: 'ponle-precio-kit', name: 'Ponle Precio: el kit', cat: 'spreadsheets', status: 'soon', price: 27, color: 'cherry',
+    slug: 'ponle-precio-kit', name: 'Ponle Precio: el kit', cat: 'spreadsheets', status: 'ready', price: 27, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=ponle-precio-kit&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=ponle-precio-kit&dot_cur=ars' }, color: 'cherry',
     tag: 'The Bake Price Fix, completo y en español.',
     blurb: 'Todo el kit en español: la planilla de precios, la guía, los mensajes para avisar el aumento y las doce respuestas para clientes difíciles.',
     inside: ['La planilla completa con diez hojas de recetas', 'La guía con las seis reglas de Dot', 'Los mensajes para subir los precios', 'Las doce respuestas para clientes difíciles'],
@@ -169,7 +169,7 @@ window.DOT_PRODUCTS = [
 
   /* ---------- Printables ---------- */
   {
-    slug: 'the-kitchen-binder', name: 'The Kitchen Binder', cat: 'printables', status: 'soon', price: 7, color: 'sky', featured: true,
+    slug: 'the-kitchen-binder', name: 'The Kitchen Binder', cat: 'printables', status: 'ready', price: 7, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-kitchen-binder&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-kitchen-binder&dot_cur=ars' }, color: 'sky', featured: true,
     tag: 'The paperwork side of a home kitchen, kept simple.',
     blurb: 'The boring pages, done: a label check, an allergen chart for your whole menu, a fridge and cleaning log and a batch record. Print what you need and put it in a binder.',
     inside: ['Label checklist to hold against your state’s rules', 'Allergen chart for the nine major allergens', 'Fridge and cleaning log', 'Batch record: what went to whom', 'Good habits, not legal advice. Your state’s rules come first'],
@@ -177,7 +177,7 @@ window.DOT_PRODUCTS = [
     dot: 'If a customer ever calls with a problem, the batch page tells you who else got some.'
   },
   {
-    slug: 'the-order-form-pack', name: 'The Order Form Pack', cat: 'printables', status: 'soon', price: 7, color: 'cherry',
+    slug: 'the-order-form-pack', name: 'The Order Form Pack', cat: 'printables', status: 'ready', price: 7, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-order-form-pack&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-order-form-pack&dot_cur=ars' }, color: 'cherry',
     tag: 'Order form, policies and pickup cards.',
     blurb: 'The pages that end the back-and-forth. An order form that asks everything once, a one-page policy sheet for deposits, changes and cancellations, and a card to tuck in the box.',
     inside: ['Custom order form', 'A fill-in policy page: deposit, changes, cancellation, pickup', 'Care and storage cards', 'A “how to order” sign for your table or page'],
@@ -185,7 +185,7 @@ window.DOT_PRODUCTS = [
     dot: '“As agreed” only works if you said it at the start.'
   },
   {
-    slug: 'labels-and-tags', name: 'Labels & Tags', cat: 'printables', status: 'soon', price: 9, color: 'sage',
+    slug: 'labels-and-tags', name: 'Labels & Tags', cat: 'printables', status: 'ready', price: 9, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=labels-and-tags&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=labels-and-tags&dot_cur=ars' }, color: 'sage',
     tag: 'Ingredient labels and price tags that fit the box.',
     blurb: 'Label and tag layouts for common sticker sheets, with room for ingredients, allergens, weight and your state’s home kitchen statement if it asks for one.',
     inside: ['Ingredient label layouts in three sizes', 'Price tags and table tents', 'Thank-you and reorder tags', 'Check your state’s label rules before you print'],
@@ -193,15 +193,15 @@ window.DOT_PRODUCTS = [
     dot: 'The customer takes the box home. So you sold a box. Dress it.'
   },
   {
-    slug: 'dots-six-rules', name: 'Dot’s Six Rules', cat: 'printables', status: 'soon', price: 0, color: 'cocoa',
+    slug: 'dots-six-rules', name: 'Dot’s Six Rules', cat: 'printables', status: 'free', file: '/free/dots-six-rules.pdf', fileEs: '/free/las-seis-reglas-de-dot.pdf', price: 0, color: 'cocoa',
     tag: 'One page to tape inside a cupboard door. Free.',
-    blurb: 'The Pinch Rule, the Box Rule, the Clock Rule, the Lights Rule, the Bakery Rule and the Mirror Rule, on one page. It will be free.',
+    blurb: 'The Pinch Rule, the Box Rule, the Clock Rule, the Lights Rule, the Bakery Rule and the Mirror Rule, on one page.',
     inside: ['One page, US Letter', 'Six rules, one line each'],
     format: 'PDF, US Letter.',
     dot: 'Print it. Tape it where you pack orders.'
   },
   {
-    slug: 'the-menu-maker', name: 'The Menu Maker', cat: 'printables', status: 'soon', price: 9, color: 'berry',
+    slug: 'the-menu-maker', name: 'The Menu Maker', cat: 'printables', status: 'ready', price: 9, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-menu-maker&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-menu-maker&dot_cur=ars' }, color: 'berry',
     tag: 'A price list you’re not shy about posting.',
     blurb: 'Menu and price list layouts for a page, a phone screen and a market sign. Type your bakes and your new prices once.',
     inside: ['One-page menu for printing', 'A tall version for stories and messages', 'A market table sign', 'A “prices from this date” line for raise day'],
