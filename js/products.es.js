@@ -40,7 +40,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cada pedido, seña y retiro en un solo lugar.',
     blurb: 'Deja de llevar tu negocio por mensajes de texto. Una línea por pedido: quién, qué, cuándo, cuánto dejó de seña y cuánto debe. La vista de la semana te dice qué hornear y cuándo decir que ya no entra nada más.',
     inside: ['Registro de pedidos con seña, saldo y hora de retiro', 'La lista de horneado de la semana, de un vistazo', 'Un aviso de “completo” cuando un día pasa las horas que tú pusiste', 'Los saldos sin cobrar, todos en una hoja'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Una agenda llena de “tal vez” es una agenda vacía.'
   },
   'the-market-day-planner': {
@@ -48,7 +48,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cuánto hornear para el puesto, y cuánto dejó de verdad.',
     blurb: 'Para quienes venden en ferias y mercados. Planifica las tandas, cuenta lo que volvió a casa y mira cuánto te paga cada feria después del puesto, la nafta y las horas que estuviste de pie.',
     inside: ['Plan de horneado por producto, según lo que se vendió la última vez', 'Vendido, sobrante y regalado, contado en dos minutos', 'Ganancia por feria después del puesto, el viaje y tus horas', 'Una hoja de los más vendidos que se arma sola'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Si una quinta parte vuelve a casa sin vender, tu precio tiene que cargar con esa quinta parte.'
   },
   'the-pantry-ledger': {
@@ -56,7 +56,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Lo que tienes, lo que falta, lo que costó.',
     blurb: 'Un inventario para una despensa de casa, no para un depósito. Marcas lo que usó un pedido y la lista de compras se escribe sola, antes de quedarte sin mantequilla un viernes a la noche.',
     inside: ['Lo que hay, con una línea de “comprar más” por ingrediente', 'Lista de compras ordenada por negocio', 'Historial de precios, para ver cómo sube la mantequilla', 'Funciona sola o junto a The Bake Price Fix'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Por las pizcas se escapa la plata.'
   },
   'the-holiday-rush-planner': {
@@ -64,7 +64,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Planifica hacia atrás desde el día de entrega. Frena en tu límite.',
     blurb: 'Navidad, Pascua, Día de la Madre, San Valentín. Cargas los pedidos y las fechas de retiro y te arma qué comprar, mezclar, hornear y empacar cada día, y te dice cuándo cerrar la lista de pedidos.',
     inside: ['Un cronograma día por día, armado hacia atrás desde la entrega', 'Horas de horno por día contra las horas que de verdad tienes', 'Una fecha de cierre de pedidos para publicar', 'Una sola lista de compras para toda la temporada'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Que ellos planifiquen mal no es tu hora extra gratis. Que planifiques mal tú, tampoco.'
   },
   'the-custom-cake-quoter': {
@@ -72,7 +72,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Pisos, porciones, entrega. Un presupuesto en cinco minutos.',
     blurb: 'Para tortas de boda y de fiesta, donde la plata está en el tiempo. Eliges los pisos, los rellenos y las horas de decoración, sumas entrega y armado, y mandas un presupuesto del que no te vas a arrepentir.',
     inside: ['Porciones y cantidad de masa por tamaño de piso', 'La decoración se cobra por hora, no por esperanza', 'Líneas para entrega, armado y alquiler de base', 'Una hoja de presupuesto prolija para guardar en PDF', 'Un calendario de seña y saldo'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Ofrece menos torta por menos plata. Nunca la misma torta por menos plata.'
   },
   'the-recipe-scaler': {
@@ -80,7 +80,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Duplícala, redúcela a la mitad, cambia el molde.',
     blurb: 'Escribes la receta una vez. Pides 30 galletas en lugar de 12, o un molde de 26 cm en lugar de uno de 20, y te da las cantidades nuevas en tazas y en gramos.',
     inside: ['Escala por tanda, por cantidad o por tamaño de molde', 'De tazas a gramos para los ingredientes que más se usan', 'Una vista para imprimir y dejar en la mesada'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Hornea por peso y la segunda tanda sale igual que la primera.'
   },
   'the-money-jar': {
@@ -88,7 +88,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Lo que entró, lo que salió, lo que es tuyo.',
     blurb: 'Un libro simple de ingresos y gastos para un emprendimiento de casa. Ventas que entran, tickets que salen, kilómetros recorridos. A fin de mes ves cuánto le quedó al negocio, y a fin de año entregas una sola hoja prolija.',
     inside: ['Ventas y gastos en una sola lista', 'Totales por mes y por categoría', 'Un registro de kilómetros', 'Una hoja de resumen anual. Es un registro, no asesoramiento impositivo'],
-    format: 'Google Sheets + Excel.',
+    format: 'Libro de Excel (.xlsx). Incluye la versión en español y la versión en inglés. Descarga inmediata.',
     dot: 'Tu valor por hora le paga a la pastelera. La ganancia le paga a la panadería.'
   },
   'ponle-precio-kit': {

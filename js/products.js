@@ -53,59 +53,59 @@ window.DOT_PRODUCTS = [
     dot: 'La harina es barata. Tú no.'
   },
   {
-    slug: 'the-order-book', name: 'The Order Book', cat: 'spreadsheets', status: 'soon', price: 12, color: 'sky', featured: true,
+    slug: 'the-order-book', name: 'The Order Book', cat: 'spreadsheets', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-order-book&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-order-book&dot_cur=ars' }, color: 'sky', featured: true,
     tag: 'Every order, deposit and pickup in one place.',
     blurb: 'Stop running your bakery out of text messages. One line per order: who, what, when, what they paid down and what they still owe. The week view tells you what to bake and when to say you’re full.',
     inside: ['Order log with deposit, balance and pickup time', 'A week-at-a-glance bake list', 'A “booked solid” warning when a day goes past the hours you set', 'Unpaid balances, all on one page'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'A calendar full of maybes is an empty calendar.'
   },
   {
-    slug: 'the-market-day-planner', name: 'The Market Day Planner', cat: 'spreadsheets', status: 'soon', price: 12, color: 'sage',
+    slug: 'the-market-day-planner', name: 'The Market Day Planner', cat: 'spreadsheets', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-market-day-planner&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-market-day-planner&dot_cur=ars' }, color: 'sage',
     tag: 'How much to bake for the table, and what the table really made.',
     blurb: 'For farmers market and craft fair bakers. Plan the batch counts, count what came home, and see what each market pays you after the table fee, the gas and the hours you stood there.',
     inside: ['Bake plan by item, from last market’s sales', 'Sold, unsold and given away, counted in two minutes', 'Profit per market after fee, gas and your standing hours', 'A best-sellers page that builds itself'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'If a fifth of it comes home unsold, your price has to carry that fifth.'
   },
   {
-    slug: 'the-pantry-ledger', name: 'The Pantry Ledger', cat: 'spreadsheets', status: 'soon', price: 9, color: 'cocoa',
+    slug: 'the-pantry-ledger', name: 'The Pantry Ledger', cat: 'spreadsheets', status: 'ready', price: 9, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-pantry-ledger&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-pantry-ledger&dot_cur=ars' }, color: 'cocoa',
     tag: 'What you have, what you need, what it cost.',
     blurb: 'An inventory for a home pantry, not a warehouse. Tick what an order used, and the shopping list writes itself before you run out of butter on a Friday night.',
     inside: ['Stock on hand with a “buy more” line for each ingredient', 'A shopping list sorted by store', 'Price history, so you can see butter climbing', 'Works on its own or beside The Bake Price Fix'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'Pinches are where the money leaks.'
   },
   {
-    slug: 'the-holiday-rush-planner', name: 'The Holiday Rush Planner', cat: 'spreadsheets', status: 'soon', price: 12, color: 'cherry',
+    slug: 'the-holiday-rush-planner', name: 'The Holiday Rush Planner', cat: 'spreadsheets', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-holiday-rush-planner&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-holiday-rush-planner&dot_cur=ars' }, color: 'cherry',
     tag: 'Work backwards from pickup day. Stop at your limit.',
     blurb: 'Thanksgiving pies, Christmas cookie boxes, Valentine’s, Mother’s Day. Put in the orders and the pickup dates and it lays out what to shop, mix, bake and box on each day, and tells you when to close the order list.',
     inside: ['A day-by-day schedule built back from pickup', 'Oven hours per day against the hours you really have', 'An order cutoff date to post', 'One shopping list for the whole rush'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'Their poor planning is not your free overtime. Neither is yours.'
   },
   {
-    slug: 'the-custom-cake-quoter', name: 'The Custom Cake Quoter', cat: 'spreadsheets', status: 'soon', price: 17, color: 'berry',
+    slug: 'the-custom-cake-quoter', name: 'The Custom Cake Quoter', cat: 'spreadsheets', status: 'ready', price: 17, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-custom-cake-quoter&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-custom-cake-quoter&dot_cur=ars' }, color: 'berry',
     tag: 'Tiers, servings, delivery. A quote in five minutes.',
     blurb: 'For wedding and celebration cakes, where the time is the money. Pick the tiers, the fillings and the decoration hours, add delivery and setup, and send a quote you won’t regret in June.',
     inside: ['Servings and batter amounts by tier size', 'Decoration priced by the hour, not by hope', 'Delivery, setup and stand rental lines', 'A clean quote page to save as PDF', 'A deposit and due-date schedule'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'Offer less cake for less money. Never the same cake for less money.'
   },
   {
-    slug: 'the-recipe-scaler', name: 'The Recipe Scaler', cat: 'spreadsheets', status: 'soon', price: 7, color: 'sky',
+    slug: 'the-recipe-scaler', name: 'The Recipe Scaler', cat: 'spreadsheets', status: 'ready', price: 7, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-recipe-scaler&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-recipe-scaler&dot_cur=ars' }, color: 'sky',
     tag: 'Double it, halve it, change the pan.',
     blurb: 'Type the recipe once. Ask for 30 cookies instead of 12, or a 10-inch round instead of an 8, and get the new amounts in cups and in grams.',
     inside: ['Scale by batch, by count or by pan size', 'Cups to grams for the ingredients bakers use most', 'A print view for the counter'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'Bake by weight and the second batch tastes like the first.'
   },
   {
-    slug: 'the-money-jar', name: 'The Money Jar', cat: 'spreadsheets', status: 'soon', price: 14, color: 'sage',
+    slug: 'the-money-jar', name: 'The Money Jar', cat: 'spreadsheets', status: 'ready', price: 14, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-money-jar&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-money-jar&dot_cur=ars' }, color: 'sage',
     tag: 'What came in, what went out, what’s yours.',
     blurb: 'A plain income and expense book for a home bakery. Sales in, receipts out, miles driven. At the end of the month you see what the business kept, and at the end of the year you hand over one tidy page.',
     inside: ['Sales and expenses in one running list', 'Monthly totals by category', 'A mileage log', 'A year-end summary page. It is a record, not tax advice'],
-    format: 'Google Sheets + Excel.',
+    format: 'Excel workbook (.xlsx). English and Spanish versions included. Instant download.',
     dot: 'Your hourly rate pays the baker. Profit pays the bakery.'
   },
   {
