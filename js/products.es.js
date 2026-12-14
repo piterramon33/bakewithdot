@@ -105,8 +105,8 @@ window.DOT_PRODUCTS_ES = {
     name: 'La Docena de Dot',
     tag: 'Doce recetas que se venden, cada una con su hoja de costos.',
     blurb: 'Doce recetas elegidas porque se venden, aguantan y se empacan bien. Cada una trae la página que casi ningún recetario tiene: cuánto cuesta una tanda, cuánto lleva contando los platos y un precio para empezar.',
-    inside: ['Doce recetas en tazas y en gramos', 'Una hoja de costo y tiempo por receta', 'Notas de duración, empaque y etiquetado', 'Cuántas puede sacar tu horno en una tarde'],
-    format: 'PDF, pensado para imprimir en casa.',
+    inside: ['Doce recetas en gramos, con sus medidas caseras', 'Una hoja de costo y tiempo por receta', 'Notas de duración, empaque y etiquetado', 'Cuántas puede sacar tu horno en una tarde'],
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'Una receta que se vende es una que puedes hacer cuarenta veces sin odiarla.'
   },
   'the-market-table-cookbook': {
@@ -114,7 +114,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cosas que viajan, aguantan afuera y se venden por unidad.',
     blurb: 'Empanaditas dulces, barras, budines, muffins y galletas que sobreviven un viaje en auto y cuatro horas en una mesa. Con tamaños de tanda para una mañana de feria y una guía de precio por unidad.',
     inside: ['Recetas a la medida de un puesto', 'Qué aguanta el calor y qué no', 'Empaque por unidad y por media docena', 'Un ejemplo de mesa armada y cartel de precios'],
-    format: 'PDF, pensado para imprimir en casa.',
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'Hornea lo que al mediodía todavía se ve bien.'
   },
   'the-cookie-tin': {
@@ -122,15 +122,15 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cajas de galletas para las fiestas, con las cuentas hechas.',
     blurb: 'Un juego de galletas pensadas para compartir caja: formas distintas, una sola temperatura de horno, masas que se congelan. Más las cuentas para una caja de una docena, una de dos docenas y una bandeja para fiestas.',
     inside: ['Recetas de galletas que se hornean a la misma temperatura', 'Un cronograma para adelantar y congelar', 'Armado de caja en tres tamaños', 'Cuánto cuesta cada caja y cuánto cobrar'],
-    format: 'PDF, pensado para imprimir en casa.',
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'En el tiempo de decorar se muere la plata de las galletas. Cuéntalo.'
   },
   'sunday-loaves': {
     name: 'Panes de Domingo',
     tag: 'Panes y bollos para una lista semanal de pan.',
     blurb: 'Pan de molde, pancitos, rolls de canela y una hogaza de campo sin vueltas, escritos para un horno de casa y un pedido fijo por semana.',
-    inside: ['Panes y bollos con levadura, en gramos y en tazas', 'Un horario del día de horneado que empieza la noche anterior', 'Cómo llevar una lista semanal de pan con retiro', 'Costo y precio por pan'],
-    format: 'PDF, pensado para imprimir en casa.',
+    inside: ['Panes y bollos con levadura, en gramos y con porcentaje panadero', 'Un horario del día de horneado que empieza la noche anterior', 'Cómo llevar una lista semanal de pan con retiro', 'Costo y precio por pan'],
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'Un pedido fijo de pan es lo más parecido a un sueldo que consigue una panadera.'
   },
   'the-frosting-notebook': {
@@ -138,7 +138,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cuánta cobertura, para qué torta, a qué costo.',
     blurb: 'Cremas de mantequilla, cobertura de queso crema, ganache y glasé, con la tabla que toda pastelera termina dibujando a mano: cuánto necesitas para cada tamaño, rellena y cubierta.',
     inside: ['Coberturas y rellenos por peso', 'Una tabla de cantidades para tortas redondas, planchas y cupcakes', 'Qué aguanta en un día de calor', 'Costo por taza, para que vaya a la hoja'],
-    format: 'PDF, pensado para imprimir en casa.',
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'La cobertura fue a la torta. Entonces la cobertura va a la cuenta.'
   },
   'small-and-sweet': {
@@ -146,7 +146,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Cupcakes, muffins y minis, por docena.',
     blurb: 'Un libro corto de cosas chicas para quienes venden por docena: masas base, cambios de sabor y coberturas, con el rinde por tanda y un precio por docena para empezar.',
     inside: ['Masas base con variantes de sabor', 'Rinde para moldes comunes y mini', 'Coberturas que sobreviven la tapa de la caja', 'Costo y precio por docena'],
-    format: 'PDF, pensado para imprimir en casa.',
+    format: 'PDF para imprimir en casa, en español (A4) y en inglés (Carta). Dot es un personaje de IA y no tiene horno: las recetas siguen proporciones clásicas de pastelería revisadas con cuentas, y nadie las horneó de prueba. Haz una tanda de prueba antes de vender.',
     dot: 'Pon cuánto rinde la tanda en la hoja y te da el precio de una.'
   },
 
@@ -198,7 +198,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Todas las planillas, recetarios e imprimibles.',
     blurb: 'Todo lo que hay en la tienda en una sola descarga, y cada cosa nueva a medida que sale del horno.',
     inside: ['Todas las planillas', 'Todos los recetarios', 'Todos los imprimibles', 'Lo nuevo se suma a tu descarga'],
-    format: 'Excel, Google Sheets y PDF.',
+    format: 'Un zip en español y otro en inglés: libros de Excel, PDF y plantillas editables de Word y PowerPoint. Descarga inmediata.',
     dot: 'Usa lo que necesites. Nadie te está controlando.'
   },
   'the-market-starter': {
@@ -206,7 +206,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Para tu primera temporada detrás de un puesto.',
     blurb: 'Lo que necesita quien empieza a vender en ferias: precios justos, un plan de cuánto hornear, recetas que aguantan al aire libre y etiquetas para todo.',
     inside: ['The Bake Price Fix', 'El Planificador de Feria', 'El Recetario de Feria', 'Etiquetas y Rótulos'],
-    format: 'Excel, Google Sheets y PDF.',
+    format: 'Un zip en español y otro en inglés: libros de Excel, PDF y plantillas editables de Word y PowerPoint. Descarga inmediata.',
     dot: 'Cuenta la plata, no las clientas.'
   },
   'the-custom-order-set': {
@@ -214,7 +214,7 @@ window.DOT_PRODUCTS_ES = {
     tag: 'Para quienes viven de las tortas por encargo.',
     blurb: 'Presupuéstalo, agéndalo y no dejes que los cambios se coman tu noche.',
     inside: ['El Cotizador de Tortas', 'El Libro de Pedidos', 'El Pack de Pedidos', 'El Cuaderno de Coberturas'],
-    format: 'Excel, Google Sheets y PDF.',
+    format: 'Un zip en español y otro en inglés: libros de Excel, PDF y plantillas editables de Word y PowerPoint. Descarga inmediata.',
     dot: 'Cada cambio tiene un precio y una fecha límite. Mira qué rápido se acaban las ideas.'
   }
 };

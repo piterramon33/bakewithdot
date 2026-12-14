@@ -42,7 +42,7 @@
     'calc.m.ok': 'A <b>{now}</b> ganas <b>{hour} por hora</b>. Tu precio te cubre. Revisa que los minutos sean honestos y déjalo así.',
     'shop.kicker': 'La tienda de Dot',
     'home.shop.h2': 'Planillas, recetarios y el papeleo aburrido',
-    'home.shop.sub': 'Herramientas para quienes venden lo que hornean. Dos son gratis hoy. El resto va saliendo del horno de a una.',
+    'home.shop.sub': 'Herramientas para quienes venden lo que hornean. Tres son gratis. Todo lo demás es descarga inmediata.',
     'home.shop.all': 'Ver toda la tienda',
     'kit.kicker': 'Terminado · abre pronto',
     'kit.sub': 'La calculadora te muestra un pedido. El kit arregla todos los precios de tu lista y te da las palabras para subirlos sin perder a tus clientas de siempre. Todo en español.',
@@ -64,7 +64,7 @@
     'shop.h1': 'Herramientas para <em>cobrar</em> lo que horneas.',
     'shop.lede': 'Planillas que hacen las cuentas, recetarios que traen la página de costos y el papeleo que nadie quiere armar. Empieza por las gratis.',
     'shop.alt': 'Dot, un personaje de IA, detrás de su puesto de feria con cajas blancas de pastelería',
-    'shop.note': '“En el horno” quiere decir que todavía no está terminado: deja tu email en su página y te avisamos una sola vez, cuando esté listo. Los precios de esos productos son los previstos. Precios en pesos argentinos, calculados a 1 USD = 1650 ARS.',
+    'shop.note': 'Todo lo que hay aquí es un archivo digital que descargas apenas pagas. Precios en pesos argentinos, calculados a 1 USD = 1650 ARS. Dot es un personaje de IA y no tiene horno: los recetarios siguen proporciones clásicas de pastelería, así que haz una tanda de prueba antes de vender.',
     'shop.all': 'Todo', 'shop.free': 'Gratis', 'shop.filter': 'Filtrar productos',
 
     /* Product page */

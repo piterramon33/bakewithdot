@@ -119,51 +119,51 @@ window.DOT_PRODUCTS = [
 
   /* ---------- Recipe books ---------- */
   {
-    slug: 'dots-dozen', name: 'Dot’s Dozen', cat: 'recipes', status: 'soon', price: 15, color: 'cherry', featured: true,
+    slug: 'dots-dozen', name: 'Dot’s Dozen', cat: 'recipes', status: 'ready', price: 15, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=dots-dozen&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=dots-dozen&dot_cur=ars' }, color: 'cherry', featured: true,
     tag: 'Twelve bakes that sell, each with its cost page.',
     blurb: 'Twelve recipes chosen because they sell, hold and box well. Every one comes with the page most cookbooks skip: what a batch costs, how long it takes with the dishes, and a price to start from.',
     inside: ['Twelve recipes in cups and grams', 'A cost-and-time page for every recipe', 'Shelf life, boxing and labeling notes', 'How many your oven can turn out in an afternoon'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'A recipe that sells is one you can make forty times without hating it.'
   },
   {
-    slug: 'the-market-table-cookbook', name: 'The Market Table Cookbook', cat: 'recipes', status: 'soon', price: 15, color: 'sage',
+    slug: 'the-market-table-cookbook', name: 'The Market Table Cookbook', cat: 'recipes', status: 'ready', price: 15, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-market-table-cookbook&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-market-table-cookbook&dot_cur=ars' }, color: 'sage',
     tag: 'Bakes that travel, sit out and sell by the piece.',
     blurb: 'Hand pies, bars, loaves, muffins and cookies that survive a car ride and four hours on a table. With batch sizes for a market morning and a price-per-piece guide.',
     inside: ['Recipes sized for a market table', 'What holds in heat and what doesn’t', 'Packaging by the piece and by the half dozen', 'A sample table layout and price card'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'Bake what still looks good at noon.'
   },
   {
-    slug: 'the-cookie-tin', name: 'The Cookie Tin', cat: 'recipes', status: 'soon', price: 12, color: 'berry',
+    slug: 'the-cookie-tin', name: 'The Cookie Tin', cat: 'recipes', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-cookie-tin&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-cookie-tin&dot_cur=ars' }, color: 'berry',
     tag: 'Holiday cookie boxes, with the box math done.',
     blurb: 'A set of cookies built to share a box: different shapes, one oven temperature, doughs that freeze. Plus the arithmetic for a dozen-box, a two-dozen box and a party tray.',
     inside: ['Cookie recipes that bake at the same temperature', 'A make-ahead and freezing schedule', 'Box layouts for three sizes', 'What each box costs and what to charge'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'Decorating time is where cookie money goes to die. Count it.'
   },
   {
-    slug: 'sunday-loaves', name: 'Sunday Loaves', cat: 'recipes', status: 'soon', price: 12, color: 'cocoa',
+    slug: 'sunday-loaves', name: 'Sunday Loaves', cat: 'recipes', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=sunday-loaves&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=sunday-loaves&dot_cur=ars' }, color: 'cocoa',
     tag: 'Breads and rolls for a weekly bread list.',
     blurb: 'Sandwich loaves, dinner rolls, cinnamon rolls and a no-fuss country loaf, written for a home oven and a standing weekly order.',
     inside: ['Yeast breads and rolls, in grams and cups', 'A bake-day timeline that starts the night before', 'How to run a weekly bread list with pickup', 'Cost and price per loaf'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'A standing bread order is the closest thing a baker gets to a salary.'
   },
   {
-    slug: 'the-frosting-notebook', name: 'The Frosting Notebook', cat: 'recipes', status: 'soon', price: 9, color: 'sky',
+    slug: 'the-frosting-notebook', name: 'The Frosting Notebook', cat: 'recipes', status: 'ready', price: 9, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-frosting-notebook&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-frosting-notebook&dot_cur=ars' }, color: 'sky',
     tag: 'How much frosting, for which cake, at what cost.',
     blurb: 'Buttercreams, cream cheese frosting, ganache and glaze, with the chart every cake baker ends up drawing by hand: how much you need for each size, filled and covered.',
     inside: ['Frostings and fillings by weight', 'An amounts chart for rounds, sheets and cupcakes', 'What holds on a warm porch', 'Cost per cup, so it goes on the sheet'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'The frosting went on the cake. So the frosting goes on the bill.'
   },
   {
-    slug: 'small-and-sweet', name: 'Small & Sweet', cat: 'recipes', status: 'soon', price: 12, color: 'plum',
+    slug: 'small-and-sweet', name: 'Small & Sweet', cat: 'recipes', status: 'ready', price: 12, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=small-and-sweet&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=small-and-sweet&dot_cur=ars' }, color: 'plum',
     tag: 'Cupcakes, muffins and minis, by the dozen.',
     blurb: 'A short book of small bakes for bakers who sell by the dozen: base batters, flavor swaps and toppings, with batch yields and a price per dozen to start from.',
     inside: ['Base batters with flavor variations', 'Yields for standard and mini pans', 'Toppings that survive a box lid', 'Cost and price per dozen'],
-    format: 'PDF, made to print at home.',
+    format: 'PDF to print at home, in English (Letter) and Spanish (A4). Dot is an AI character with no oven: the recipes follow classic bakery ratios checked by arithmetic, and nobody has test-baked them. Bake a test batch before you sell.',
     dot: 'Put the batch size on the sheet and it gives you the price for one.'
   },
 
@@ -211,27 +211,27 @@ window.DOT_PRODUCTS = [
 
   /* ---------- Bundles ---------- */
   {
-    slug: 'the-whole-kitchen', name: 'The Whole Kitchen', cat: 'bundles', status: 'soon', price: 69, color: 'cherry',
+    slug: 'the-whole-kitchen', name: 'The Whole Kitchen', cat: 'bundles', status: 'ready', price: 69, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-whole-kitchen&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-whole-kitchen&dot_cur=ars' }, color: 'cherry',
     tag: 'Every spreadsheet, book and printable.',
     blurb: 'Everything in the shop in one download, and each new thing as it comes out of the oven.',
     inside: ['All the spreadsheets', 'All the recipe books', 'All the printables', 'New releases added to your download'],
-    format: 'Excel, Google Sheets and PDF.',
+    format: 'One zip in English and one in Spanish: Excel workbooks, PDFs and editable Word and PowerPoint templates. Instant download.',
     dot: 'Use what you need. Nobody is checking.'
   },
   {
-    slug: 'the-market-starter', name: 'The Market Starter', cat: 'bundles', status: 'soon', price: 39, color: 'sage',
+    slug: 'the-market-starter', name: 'The Market Starter', cat: 'bundles', status: 'ready', price: 39, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-market-starter&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-market-starter&dot_cur=ars' }, color: 'sage',
     tag: 'For your first season behind a table.',
     blurb: 'What a new market baker needs: fair prices, a plan for how much to bake, recipes that hold up outdoors and labels for the lot.',
     inside: ['The Bake Price Fix', 'The Market Day Planner', 'The Market Table Cookbook', 'Labels & Tags'],
-    format: 'Excel, Google Sheets and PDF.',
+    format: 'One zip in English and one in Spanish: Excel workbooks, PDFs and editable Word and PowerPoint templates. Instant download.',
     dot: 'Count dollars, not customers.'
   },
   {
-    slug: 'the-custom-order-set', name: 'The Custom Order Set', cat: 'bundles', status: 'soon', price: 35, color: 'berry',
+    slug: 'the-custom-order-set', name: 'The Custom Order Set', cat: 'bundles', status: 'ready', price: 35, buy: { en: 'https://tienda.bakewithdot.com/?dot_buy=the-custom-order-set&dot_cur=usd', es: 'https://tienda.bakewithdot.com/?dot_buy=the-custom-order-set&dot_cur=ars' }, color: 'berry',
     tag: 'For bakers who live on custom cakes.',
     blurb: 'Quote it, book it, and keep the changes from eating your evening.',
     inside: ['The Custom Cake Quoter', 'The Order Book', 'The Order Form Pack', 'The Frosting Notebook'],
-    format: 'Excel, Google Sheets and PDF.',
+    format: 'One zip in English and one in Spanish: Excel workbooks, PDFs and editable Word and PowerPoint templates. Instant download.',
     dot: 'Every change has a price and a deadline. Watch how fast the ideas stop.'
   }
 ];
